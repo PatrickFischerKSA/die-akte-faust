@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141513">
+  <meta name="description" content="Die Akte Faust – Verführt, aber trotzdem verantwortlich? Ein interaktives Webspecial zum Podcast von Bruno und Jarno.">
+  <title>Die Akte Faust — Verführt. Verantwortlich?</title>
+  <style>
+    :root { --ink:#141513; --ink-2:#22231f; --paper:#eae3d6; --paper-muted:#c7bda9; --cream:#f4edde; --scarlet:#ad5146; --scarlet-dim:#7d3833; --gold:#c5ab7b; --rule:rgba(233,225,209,.23); --content:1180px; --sans:'DM Sans',Arial,sans-serif; --serif:'EB Garamond',Georgia,serif; }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:82px}
+    body {margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+    body::before {position:fixed;inset:0;pointer-events:none;content:"";opacity:.20;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+    ::selection {background:var(--scarlet);color:#fff}
+    button,input {font:inherit}
+    button {cursor:pointer}
+    button:disabled {cursor:not-allowed;opacity:.45}
+    a {color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible {outline:2px solid var(--gold);outline-offset:5px}
+    [hidden] {display:none!important}
+    .skip {position:absolute;left:10px;top:-80px;padding:10px 15px;background:var(--paper);color:var(--ink);z-index:100}
+    .skip:focus {top:10px}
+    .wrap {width:min(calc(100% - 72px),var(--content));margin-inline:auto}
+    .rule {border-top:1px solid var(--rule)}
+    .eyebrow {font-size:11px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.22em}
+    .accent {color:var(--scarlet)}
+    .mini-id {font-family:var(--serif);font-size:17px;font-style:italic;color:var(--paper-muted)}
+    .scroll-progress {position:fixed;top:0;left:0;right:0;height:3px;z-index:90;pointer-events:none}
+    .scroll-progress span {display:block;width:0;height:100%;background:var(--scarlet)}
+    .header {position:relative;z-index:15;border-bottom:1px solid var(--rule);background:rgba(20,21,19,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .header-inner {min-height:75px;display:flex;align-items:center;gap:30px;justify-content:space-between}
+    .brand {display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;font-family:var(--serif);font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+    .brand b {font-weight:600}
+    .brand span {font-style:italic;color:var(--scarlet)}
+    .byline {font-size:10px;font-weight:700;letter-spacing:.17em;color:var(--paper-muted)}
+    .nav {display:flex;gap:25px;align-items:center}
+    .nav a {text-decoration:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-muted);transition:color .2s}
+    .nav a:hover {color:var(--cream)}
+    .nav a.nav-podcast {border:1px solid var(--gold);color:var(--cream);padding:11px 15px}
+    .intro {overflow:hidden;position:relative;min-height:760px;border-bottom:1px solid var(--rule)}
+    .intro::after {content:"";position:absolute;bottom:0;right:0;pointer-events:none;width:60%;height:70%;background:radial-gradient(ellipse at 60% 52%,rgba(154,55,45,.11),transparent 64%)}
+    .hero-grid {position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:center;min-height:760px;gap:42px;padding-top:80px;padding-bottom:68px;z-index:1}
+    .case-label {display:inline-flex;align-items:center;gap:13px;color:var(--gold);margin:0 0 30px}
+    .case-label::before {content:"";width:24px;height:1px;background:var(--gold)}
+    h1,h2,h3,p {margin-top:0}
+    .hero-title {font-family:var(--serif);font-weight:500;font-size:clamp(90px,11.5vw,160px);line-height:.74;letter-spacing:-.065em;margin:0 0 40px}
+    .hero-title span {display:block}
+    .hero-title .title-italic {font-size:1.04em;font-weight:400;font-style:italic;padding-left:29px;letter-spacing:-.085em}
+    .hero-title .title-italic b {font-weight:400;color:var(--scarlet)}
+    .hero-deck {max-width:540px;font-family:var(--serif);font-size:clamp(26px,3.1vw,40px);line-height:1.16;font-weight:400;margin-bottom:15px}
+    .hero-sub {color:var(--paper-muted);max-width:430px;font-size:13px;margin-bottom:36px}
+    .entry {border-top:1px solid var(--rule);padding-top:22px;max-width:555px}
+    .entry .eyebrow {color:var(--gold);margin-bottom:10px}
+    .entry h2 {font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.22;margin:0 0 18px}
+    .choices {display:flex;flex-wrap:wrap;gap:10px}
+    .choice {border:1px solid rgba(234,227,214,.5);background:transparent;color:var(--paper);padding:14px 17px;min-height:52px;min-width:185px;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+    .choice span {font-size:12px;font-weight:700;letter-spacing:.07em}
+    .choice small {font-family:var(--serif);font-size:17px;font-style:italic;color:var(--paper-muted)}
+    .choice:hover {background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateY(-2px)}
+    .choice:hover small {color:var(--scarlet-dim)}
+    .entry-note {font-size:11px;color:var(--paper-muted);margin-top:13px;min-height:17px}
+    .hero-art {position:relative;min-height:640px;display:grid;place-items:center}
+    .art-number {position:absolute;top:-5px;right:-12px;color:rgba(234,227,214,.055);font-family:var(--serif);font-size:390px;letter-spacing:-.1em;font-weight:600;line-height:1}
+    .portrait-medallion {position:relative;width:min(100%,490px);aspect-ratio:1 / 1;display:grid;place-items:center;transform:rotate(-5deg)}
+    .portrait-medallion svg {width:100%;height:100%;overflow:visible}
+    .art-footer {position:absolute;bottom:25px;right:10px;width:230px;padding:13px 0 12px 14px;border-top:1px solid var(--gold);border-left:1px solid rgba(197,171,123,.25);transform:rotate(-5deg);font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.12;color:var(--paper-muted)}
+    .seal {position:absolute;top:13%;right:5%;border:1.5px solid var(--scarlet);border-radius:50%;width:100px;height:100px;display:grid;place-items:center;transform:rotate(15deg);color:var(--scarlet);font-size:11px;font-weight:700;letter-spacing:.12em;text-align:center;line-height:1.25;text-transform:uppercase}
+    .seal::after {position:absolute;inset:5px;border:1px dashed rgba(173,81,70,.8);border-radius:50%;content:""}
+    #journey {background:var(--paper);color:var(--ink)}
+    #journey .section-wrap {padding-top:105px;padding-bottom:100px}
+    .section-meta {display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(20,21,19,.23);padding-top:17px;margin-bottom:42px}
+    .section-meta .eyebrow {color:var(--scarlet-dim);margin:0}
+    .section-meta .count {font-family:var(--serif);font-size:16px;font-style:italic;color:#786d60}
+    .section-title {font-family:var(--serif);font-size:clamp(47px,6.5vw,86px);line-height:.97;letter-spacing:-.046em;font-weight:500;max-width:890px;margin-bottom:18px}
+    .section-title em {font-weight:400;color:var(--scarlet-dim)}
+    .section-intro {max-width:640px;color:#5e5a53;font-size:14px;margin:0 0 36px}
+    .figure-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .figure-button {position:relative;display:flex;flex-direction:column;min-width:0;min-height:365px;overflow:hidden;border:1px solid rgba(20,21,19,.22);padding:17px 18px 18px;text-align:left;background:#dcd4c5;color:var(--ink);transition:transform .22s,border-color .22s,background .22s}
+    .figure-button:hover {transform:translateY(-4px)}
+    .figure-button {background:#efe7d8}
+    .figure-top {display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#5e544b;font-weight:700}
+    .figure-dot {width:8px;height:8px;border:1px solid var(--scarlet-dim);border-radius:50%}
+    .figure-dot {background:transparent}
+    .figure-art {height:235px;display:grid;place-items:center;margin-top:7px;overflow:hidden}
+    .figure-art svg {height:220px;width:auto;max-width:100%;transition:transform .35s;color:#2d2b29}
+    .figure-button:hover .figure-art svg {transform:scale(1.05)}
+    .figure-art .figure-portrait {display:block;width:220px;height:220px;max-width:100%;object-fit:contain;transition:transform .35s}
+    .figure-button:hover .figure-art .figure-portrait {transform:scale(1.05)}
+    .relationship-media {margin-top:43px;padding:28px 0 0;border-top:1px solid rgba(20,21,19,.24);background:transparent;color:var(--ink)}
+    .relationship-media .eyebrow {color:var(--scarlet-dim);margin:0 0 10px}
+    .relationship-title {font-family:var(--serif);font-size:clamp(46px,6.4vw,96px);line-height:1.01;letter-spacing:-.045em;font-weight:500;max-width:1050px;margin:0 0 29px}
+    .relationship-title em {font-weight:400;color:var(--scarlet-dim)}
+    .relationship-media video {display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:#141513;border:1px solid rgba(20,21,19,.25)}
+    .figure-button strong {display:block;font-family:var(--serif);font-size:36px;line-height:1;letter-spacing:-.025em;font-weight:500}
+    .figure-button small {display:block;margin-top:7px;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#625a50}
+    .figure-detail {margin-top:17px;background:#242521;color:#eee5d8;padding:34px 38px;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;min-height:230px}
+    .figure-detail .eyebrow {color:var(--gold)}
+    .figure-detail h3 {font-family:var(--serif);font-weight:500;font-size:48px;line-height:1;margin:10px 0 16px}
+    .detail-strap {font-family:var(--serif);font-size:23px;line-height:1.18;color:#d9c6aa;font-style:italic}
+    .detail-copy {padding-top:21px;color:#e0d9cf;font-size:14px}
+    .traits {display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+    .traits span {font-size:10px;text-transform:uppercase;letter-spacing:.12em;border:1px solid rgba(234,227,214,.32);padding:7px 10px;color:#d7cab4}
+    .connections {margin-top:23px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .connections>span {font-size:10px;font-weight:700;letter-spacing:.16em;color:#655d53;text-transform:uppercase;margin-right:6px}
+    .connection {background:transparent;color:#3d3933;border:1px solid rgba(20,21,19,.25);padding:9px 13px;min-height:42px;font-size:12px;transition:.2s}
+    .connection:hover,.connection[aria-pressed="true"] {background:var(--ink);color:var(--paper)}
+    .connection-detail {font-family:var(--serif);font-style:italic;font-size:20px;color:#5d5044;max-width:800px;min-height:29px;margin:14px 0 0}
+    .evidence-section {background:#d9d0c0}
+    .evidence-section .section-wrap {padding-bottom:105px}
+    .evidence-layout {display:grid;grid-template-columns:minmax(225px,.72fr) minmax(0,1.28fr);gap:18px;align-items:stretch}
+    .evidence-list {display:flex;flex-direction:column;gap:11px}
+    .evidence-tab {border:1px solid rgba(20,21,19,.28);background:transparent;color:var(--ink);min-height:122px;text-align:left;padding:19px 21px;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:background .2s,border-color .2s}
+    .evidence-tab:hover {border-color:var(--scarlet-dim)}
+    .evidence-tab[aria-selected="true"] {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .evidence-tab small {font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#8a4039}
+    .evidence-tab[aria-selected="true"] small {color:#dd9284}
+    .evidence-tab strong {font-family:var(--serif);font-weight:500;font-size:28px;line-height:1}
+    .evidence-tab .arrow {position:absolute;right:20px;bottom:16px;font-size:22px}
+    .file-paper {position:relative;background:#f4edde;color:var(--ink);min-height:430px;padding:42px 48px;border:1px solid rgba(20,21,19,.23);box-shadow:6px 7px 0 rgba(20,21,19,.08);overflow:hidden}
+    .file-paper:before {position:absolute;content:"";top:14px;right:15px;width:72px;height:72px;border:1px solid rgba(125,56,51,.38);border-radius:50%;transform:rotate(12deg)}
+    .file-top {display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:30px}
+    .file-top .eyebrow {color:var(--scarlet-dim)}
+    .file-no {font-size:11px;letter-spacing:.13em;font-weight:700;color:#8a7a68}
+    .file-paper blockquote {font-family:var(--serif);font-size:clamp(31px,4vw,49px);font-weight:400;line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;max-width:630px}
+    .source-line {font-size:11px;color:#796c5d;margin:0 0 27px}
+    .source-line a {text-decoration-thickness:1px;text-underline-offset:4px}
+    .source-line a:hover {color:var(--scarlet-dim)}
+    .case-summary {font-size:13px;line-height:1.6;max-width:600px;color:#585044;border-top:1px solid rgba(20,21,19,.15);padding-top:17px;margin-bottom:27px}
+    .voice-row {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid rgba(20,21,19,.16);padding-bottom:10px}
+    .voice-row .eyebrow {color:#6a5e51;margin:0}
+    .lens-tabs {display:flex;gap:0;border:1px solid rgba(20,21,19,.33)}
+    .lens {font-size:11px;font-weight:700;letter-spacing:.03em;border:0;border-right:1px solid rgba(20,21,19,.2);padding:10px 12px;background:transparent;color:#675e53;min-height:42px}
+    .lens:last-child {border-right:0}
+    .lens[aria-pressed="true"] {color:var(--paper);background:var(--scarlet-dim)}
+    .voice-text {padding:18px 0 6px;min-height:90px;color:#3a3731;font-size:15px}
+    .finding {font-family:var(--serif);font-style:italic;font-size:19px;color:#7b3732;border-top:1px solid rgba(20,21,19,.13);padding-top:14px;margin:14px 0 0}
+    .verdict-section {background:var(--ink);color:var(--paper)}
+    .verdict-section .section-wrap {padding-top:91px;padding-bottom:94px}
+    .verdict-section .section-meta {border-color:var(--rule)}
+    .verdict-section .section-title {font-size:clamp(47px,6vw,75px);max-width:740px}
+    .gretchen-quote {font-family:var(--serif);font-size:clamp(38px,5.6vw,75px);line-height:1.08;max-width:820px;margin:23px 0 10px;letter-spacing:-.03em;font-style:italic;color:#e4c1b7}
+    .quote-caption {font-size:11px;color:var(--paper-muted);text-transform:uppercase;letter-spacing:.15em}
+    .verdict-grid {display:grid;grid-template-columns:.78fr 1.22fr;gap:60px;align-items:start;margin-top:52px;padding-top:31px;border-top:1px solid var(--rule)}
+    .verdict-explainer {color:#c4b9a9;font-size:14px;max-width:340px}
+    .verdict-explainer strong {display:block;color:var(--paper);font-family:var(--serif);font-size:27px;font-weight:500;margin-bottom:9px}
+    .verdict-buttons {display:grid;gap:9px}
+    .verdict-choice {min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:transparent;text-align:left;padding:12px 15px;color:var(--paper);border:1px solid var(--rule);font-size:12px}
+    .verdict-choice:hover,.verdict-choice[aria-pressed="true"] {border-color:var(--scarlet);background:rgba(173,81,70,.15)}
+    .verdict-choice span:last-child {font-family:var(--serif);font-size:21px;color:var(--scarlet)}
+    .verdict-response {font-family:var(--serif);font-size:20px;font-style:italic;min-height:36px;color:#d2bb98;margin:14px 0 0}
+    .podcast-section {background:#241f1b;color:var(--paper)}
+    .podcast-section .section-wrap {padding-top:105px;padding-bottom:110px}
+    .podcast-section .section-meta {border-color:var(--rule)}
+    .podcast-section .section-title {max-width:780px;margin-bottom:43px}
+    .player {border:1px solid rgba(230,217,192,.35);background:#2d2823;padding:34px 38px 36px;display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:38px;row-gap:22px;position:relative;overflow:hidden}
+    .player::after {content:"";position:absolute;top:0;right:15%;height:100%;width:1px;background:rgba(230,217,192,.04);transform:rotate(28deg);pointer-events:none}
+    .album {aspect-ratio:1;display:grid;place-items:center;background:#171716;position:relative;overflow:hidden;border:1px solid rgba(230,217,192,.16)}
+    .album::before {content:"";position:absolute;width:128%;height:128%;border:1px solid rgba(201,172,123,.21);border-radius:50%;box-shadow:0 0 0 17px rgba(201,172,123,.038),0 0 0 35px rgba(201,172,123,.018)}
+    .album-mark {font-family:var(--serif);font-size:90px;line-height:1;color:var(--cream);font-style:italic;z-index:1}
+    .album-stamp {position:absolute;bottom:12px;color:var(--gold);font-size:9px;letter-spacing:.17em;font-weight:700;z-index:1}
+    .player-info .eyebrow {color:var(--gold);margin:0 0 11px}
+    .player-info h3 {font-family:var(--serif);font-size:clamp(36px,4vw,53px);font-weight:500;letter-spacing:-.035em;line-height:.98;margin:0 0 15px}
+    .player-info>p:not(.eyebrow) {font-size:13px;line-height:1.65;color:#cbbda9;max-width:500px}
+    .audio-status {color:#d6b89a;font-size:11px;min-height:19px;margin-top:17px}
+    .audio-controls {grid-column:1/-1;border-top:1px solid var(--rule);padding-top:22px}
+    .audio-line {display:flex;align-items:center;gap:15px;margin-bottom:16px}
+    .transport {border:1px solid rgba(234,227,214,.35);color:var(--paper);background:transparent;display:grid;place-items:center;min-width:43px;height:43px;padding:0 8px;font-size:12px}
+    .transport:not(:disabled):hover {background:var(--paper);color:var(--ink)}
+    .transport-play {width:56px;height:56px;border-radius:50%;border-color:var(--gold);font-size:19px}
+    .audio-time {font-size:11px;font-variant-numeric:tabular-nums;color:var(--paper-muted);margin-left:auto;white-space:nowrap}
+    .seek {width:100%;height:4px;accent-color:var(--scarlet);cursor:pointer}
+    .player-bottom {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:19px}
+    .load-label {display:inline-flex;align-items:center;gap:10px;min-height:43px;border:1px solid rgba(234,227,214,.45);padding:9px 15px;cursor:pointer;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.12em;transition:.2s}
+    .load-label:hover {background:var(--paper);color:var(--ink)}
+    .load-label input {position:absolute;width:1px;height:1px;opacity:0}
+    .load-label:focus-within {outline:2px solid var(--gold);outline-offset:4px}
+    .volume {display:flex;align-items:center;gap:12px;font-size:11px;color:#cbbda9}
+    .volume input {width:95px;accent-color:var(--gold)}
+    .after-player {display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-top:27px;color:#bdb19f;font-size:12px}
+    .after-player p {max-width:600px}
+    .after-player a {text-underline-offset:5px;color:var(--paper)}
+    .footer {background:#151614;color:#c5b9a6;border-top:1px solid var(--rule);padding:31px 0 40px}
+    .footer-top {display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+    .footer .brand {font-size:23px;color:var(--paper)}
+    .footer .eyebrow {color:var(--gold)}
+    .footer-copy {display:flex;justify-content:space-between;gap:26px;align-items:end;flex-wrap:wrap;margin-top:26px;padding-top:23px;border-top:1px solid var(--rule)}
+    .footer-copy p {margin:0;max-width:645px;font-size:11px;line-height:1.7;color:#ad9e8b}
+    .footer-copy a {color:#d9c5aa;text-underline-offset:3px;font-size:11px}
+    .js .reveal {opacity:0;transform:translateY(25px);transition:opacity .75s ease,transform .75s ease}
+    .js .reveal.visible {opacity:1;transform:none}
+    @media (max-width:1040px) {
+      .byline {display:none}
+      .intro {min-height:auto}
+      .hero-grid {grid-template-columns:1fr .65fr;gap:10px;min-height:710px}
+      .hero-title {font-size:clamp(80px,11vw,145px)}
+      .hero-art {min-height:500px}
+      .art-number {font-size:300px}
+      .seal {top:16%;right:1%}
+      .art-footer {bottom:35px;width:200px}
+    }
+    @media (max-width:760px) {
+      html {scroll-padding-top:60px}
+      .wrap {width:min(calc(100% - 34px),var(--content))}
+      .header-inner {min-height:62px;flex-wrap:wrap;gap:8px;padding:10px 0}
+      .brand {font-size:22px}
+      .nav {gap:14px}
+      .nav a {font-size:9px;letter-spacing:.04em}
+      .nav a.nav-podcast {padding:8px 9px}
+      .hero-grid {display:block;min-height:auto;padding-top:64px;padding-bottom:55px}
+      .hero-copy {position:relative;z-index:2}
+      .hero-title {font-size:clamp(78px,17vw,132px);margin-bottom:31px}
+      .hero-title .title-italic {padding-left:14px}
+      .hero-deck {font-size:32px;max-width:500px}
+      .hero-sub {margin-bottom:27px}
+      .hero-art {position:absolute;min-height:0;width:55%;height:350px;right:-12%;top:6%;opacity:.28;pointer-events:none}
+      .hero-art .art-number,.hero-art .art-footer,.seal {display:none}
+      .entry h2 {font-size:23px}
+      .choices {gap:8px}
+      .choice {min-width:0;flex:1 1 160px}
+      #journey .section-wrap,.verdict-section .section-wrap,.podcast-section .section-wrap {padding-top:70px;padding-bottom:72px}
+      .section-meta {margin-bottom:25px}
+      .section-title {font-size:clamp(47px,10vw,70px)}
+      .figure-grid {gap:7px}
+      .figure-button {min-height:235px;padding:10px 9px 11px}
+      .figure-top {font-size:8px;letter-spacing:.06em}
+      .figure-art {height:140px}
+      .figure-art svg {height:140px}
+      .figure-art .figure-portrait {width:140px;height:140px}
+      .figure-button strong {font-size:clamp(21px,4.5vw,31px)}
+      .figure-button small {font-size:8px;letter-spacing:.05em}
+      .figure-detail {padding:25px 23px;grid-template-columns:1fr;gap:7px}
+      .figure-detail h3 {font-size:40px;margin-bottom:10px}
+      .detail-strap {font-size:21px;margin:0}
+      .detail-copy {padding-top:5px}
+      .connection {flex:1 1 auto}
+      .evidence-layout {grid-template-columns:1fr;gap:12px}
+      .evidence-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      .evidence-tab {min-height:100px;padding:13px 10px}
+      .evidence-tab small {font-size:8px;letter-spacing:.04em}
+      .evidence-tab strong {font-size:clamp(15px,4vw,25px)}
+      .evidence-tab .arrow {right:8px;bottom:8px;font-size:15px}
+      .file-paper {padding:30px 25px;min-height:380px}
+      .file-paper blockquote {font-size:clamp(33px,7.7vw,48px)}
+      .file-paper:before {width:45px;height:45px;right:11px;top:11px}
+      .verdict-grid {grid-template-columns:1fr;gap:18px;margin-top:34px}
+      .verdict-explainer {max-width:550px}
+      .verdict-section .section-title {font-size:clamp(43px,10vw,70px)}
+      .gretchen-quote {font-size:clamp(39px,8vw,60px)}
+      .player {padding:22px;grid-template-columns:105px 1fr;gap:18px}
+      .player-info h3 {font-size:35px}
+      .album-mark {font-size:60px}
+      .album-stamp {font-size:7px}
+      .after-player {flex-direction:column}
+    }
+    @media (max-width:440px) {
+      .header-inner {display:block;padding:13px 0 12px}
+      .nav {margin-top:14px;justify-content:space-between}
+      .hero-grid {padding-top:54px}
+      .hero-title {font-size:clamp(70px,18vw,90px)}
+      .hero-deck {font-size:29px}
+      .entry h2 {font-size:22px}
+      .choice {flex-basis:100%;min-height:49px}
+      .hero-art {right:-31%;width:80%;top:4%}
+      .figure-button {min-height:207px;padding:9px 7px}
+      .figure-art {height:119px}
+      .figure-art svg {height:123px}
+      .figure-art .figure-portrait {width:123px;height:123px}
+      .figure-button strong {font-size:20px}
+      .figure-button small {line-height:1.2}
+      .section-title {font-size:47px}
+      .evidence-tab {padding:11px 8px;min-height:92px}
+      .evidence-tab strong {font-size:17px}
+      .file-paper {padding:26px 20px}
+      .file-top {margin-bottom:19px}
+      .lens {padding:9px 9px;font-size:10px}
+      .player {grid-template-columns:1fr}
+      .album {width:112px}
+      .player-info h3 {font-size:40px}
+      .audio-controls {grid-column:auto}
+      .audio-line {gap:8px}
+      .transport {min-width:38px;height:38px}
+      .transport-play {min-width:52px;height:52px}
+      .audio-time {font-size:10px}
+    }
+    @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}*,*::before,*::after {transition:none!important;animation:none!important}.js .reveal {opacity:1;transform:none}}
+
+    .video-access {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:12px 0 0;color:#6f6254;font-size:12px}
+    .video-access a {color:var(--scarlet-dim);font-weight:700;text-underline-offset:4px}
+    .media-warning {display:none;padding:13px 17px;background:#fff5df;color:#7d3833;border:1px solid #c89b7f;margin:17px 0 0;font-size:13px;line-height:1.6}
+    .media-warning[aria-hidden="false"] {display:block}
+
+    /* Eigene Verse direkt unter den drei Figuren */
+    .poetry-intro {padding:28px 0 23px;margin:-6px 0 24px;border-top:1px solid rgba(20,21,19,.19);border-bottom:1px solid rgba(20,21,19,.19)}
+    .poetry-intro .eyebrow {color:var(--scarlet-dim);margin-bottom:11px}
+    .poetry-intro h3 {max-width:960px;font-family:var(--serif);font-size:clamp(35px,4.8vw,65px);font-weight:500;letter-spacing:-.047em;line-height:1.04;margin:0 0 13px}
+    .poetry-intro h3 em {font-weight:400;color:var(--scarlet-dim)}
+    .poetry-intro>p:last-child {font-size:14px;color:#62594f;margin:0}
+    .figure-button {cursor:default;min-height:0}
+    .figure-verse {position:relative;align-self:stretch;margin-top:19px;padding-top:18px;border-top:1px solid rgba(104,77,64,.25)}
+    .verse-ornament {display:block;color:var(--scarlet-dim);font-size:15px;line-height:1;margin-bottom:12px}
+    .figure-verse p {margin:0;color:#4b3c34;font-family:var(--serif);font-size:clamp(18px,1.68vw,21px);font-style:italic;letter-spacing:-.015em;line-height:1.36;overflow-wrap:normal}
+    .poetry-credit {font-family:var(--serif);font-size:18px;font-style:italic;color:#6e6054;margin:18px 0 0;padding-left:16px;border-left:2px solid var(--scarlet-dim)}
+    .poetry-credit strong {font-weight:600;color:#48342f}
+    .video-production-note {margin:17px 0 0;border:1px solid rgba(125,56,51,.25);background:rgba(125,56,51,.055);padding:16px 18px;color:#493e35;font-size:13px;line-height:1.6}
+    .video-production-note span {display:block;color:var(--scarlet-dim);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;margin:0 0 3px}
+    @media(max-width:940px) {
+      .figure-grid {grid-template-columns:1fr;gap:14px}
+      .figure-button {display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:24px auto 1fr;column-gap:22px;min-height:0;padding:18px}
+      .figure-top {grid-column:1/-1;grid-row:1}
+      .figure-art {grid-column:1;grid-row:2/span 2;height:200px;align-self:center;margin:0}
+      .figure-art .figure-portrait {height:195px;width:195px}
+      .figure-button>span:nth-of-type(3) {grid-column:2;grid-row:2}
+      .figure-button strong {font-size:34px}
+      .figure-button small {font-size:10px;letter-spacing:.14em}
+      .figure-verse {grid-column:2;grid-row:3;margin-top:12px;padding-top:10px}
+      .figure-verse p {font-size:22px}
+      .verse-ornament {margin-bottom:6px}
+    }
+    @media(max-width:570px) {
+      .poetry-intro h3 {font-size:clamp(36px,9.2vw,53px)}
+      .figure-button {display:flex;flex-direction:column;gap:0;padding:17px 20px 22px}
+      .figure-top {width:100%}
+      .figure-art {height:205px;width:100%;margin:10px 0}
+      .figure-art .figure-portrait {height:205px;width:205px}
+      .figure-button strong {font-size:35px}
+      .figure-verse {margin-top:16px;padding-top:16px}
+      .figure-verse p {font-size:clamp(20px,5vw,24px)}
+      .verse-ornament {margin-bottom:10px}
+      .relationship-title {font-size:clamp(41px,10vw,59px)}
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#start">Zum Inhalt springen</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#start" class="brand" aria-label="Die Akte Faust, zum Start">DIE AKTE <b>FAUST<span>.</span></b></a>
+      <span class="byline">EIN WEBSPECIAL VON BRUNO &amp; JARNO</span>
+      <nav id="main-nav" class="nav" aria-label="Seitennavigation" hidden>
+        <a href="#figuren">Figuren</a><a href="#beweise">Beweise</a><a href="#urteil">Urteil</a><a class="nav-podcast" href="#podcast">Podcast ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="start" class="intro" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="case-label eyebrow">Fallakte 01 <span aria-hidden="true">/</span> Goethe, Faust I</p>
+          <h1 id="hero-heading" class="hero-title"><span>DIE</span><span>AKTE</span><span class="title-italic">Faust<b>.</b></span></h1>
+          <p class="hero-deck">Verführt – aber trotzdem verantwortlich?</p>
+          <p class="hero-sub">Ein literarischer Fall. Zwei Perspektiven. Drei Beweisstücke. Und eine Frage, auf die es keine einfache Antwort gibt.</p>
+          <div class="entry" aria-labelledby="entry-title">
+            <p class="eyebrow">Bevor du die Akte öffnest</p>
+            <h2 id="entry-title">Wessen Argumente möchtest du zuerst prüfen?</h2>
+            <div class="choices" role="group" aria-label="Perspektive wählen">
+              <button class="choice" type="button" data-entry="bruno"><span>Anklage</span><small>Bruno ↗</small></button>
+              <button class="choice" type="button" data-entry="jarno"><span>Verteidigung</span><small>Jarno ↗</small></button>
+            </div>
+            <p id="entry-note" class="entry-note" aria-live="polite">Wähle eine Seite. Du kannst deine Meinung jederzeit ändern.</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-number">I</span>
+          <div class="portrait-medallion">
+            <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="245" cy="245" r="199" stroke="#897b69" stroke-width=".7" stroke-dasharray="2 8"/>
+              <circle cx="245" cy="245" r="175" stroke="#c5ab7b" stroke-width=".7" opacity=".55"/>
+              <circle cx="245" cy="245" r="158" stroke="#ad5146" stroke-width="1.2" stroke-dasharray="310 20 110 13" transform="rotate(-30 245 245)" opacity=".85"/>
+              <path d="M137 396C142 352 164 327 191 315L211 304M298 305L320 315C352 331 368 355 376 396M198 308C180 287 170 268 169 232C168 211 165 184 186 161C202 144 226 137 253 138C283 139 303 150 319 173C329 191 325 223 319 244C313 267 303 285 286 304" stroke="#cabca3" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M173 231C180 202 187 174 206 168M208 159C235 151 266 151 296 164M315 182C318 203 314 222 312 234" stroke="#cabca3" stroke-width="1" opacity=".68"/>
+              <path d="M199 225C213 217 225 216 238 221M268 219C281 217 291 220 298 225M213 227L231 226M274 225L290 226M251 223C246 242 246 247 241 258L253 260M227 276C246 282 263 280 279 274" stroke="#cabca3" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M216 288C220 300 230 315 241 317C259 319 277 306 284 286M217 312L252 357L291 310M211 307L193 339L244 390M296 306L310 342L255 391" stroke="#cabca3" stroke-width="1.7"/>
+              <path d="M181 211C154 212 148 237 172 251M319 217C338 219 336 245 318 250" stroke="#cabca3" stroke-width="1.4"/>
+              <path d="M90 347L151 347M350 150L411 150M67 260L106 260M398 294L445 294" stroke="#ad5146" stroke-width="1.2"/>
+              <path d="M130 115L147 132M358 376L381 399" stroke="#c5ab7b" stroke-width="1"/>
+              <text x="246" y="58" text-anchor="middle" fill="#c5ab7b" font-family="Georgia,serif" font-size="14" letter-spacing="6">DIE SCHULD</text>
+              <text x="248" y="464" text-anchor="middle" fill="#c5ab7b" font-family="Georgia,serif" font-size="14" letter-spacing="5">DIE FRAGE</text>
+            </svg>
+          </div>
+          <div class="seal">Nicht<br>abge-<br>schlossen</div>
+          <p class="art-footer">«Wer war’s, der sie ins Verderben stürzte?»</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="journey" hidden>
+      <section id="figuren" aria-labelledby="figuren-heading">
+        <div class="wrap section-wrap">
+          <div class="section-meta reveal"><p class="eyebrow">01 / Die Beteiligten</p><span class="count">Drei Stimmen, drei Perspektiven.</span></div>
+          <h2 id="figuren-heading" class="section-title reveal">Wer handelt? <em>Wer beeinflusst?</em></h2>
+          <p class="section-intro reveal">Drei zentrale Figuren und ihre Beziehungen – sie beeinflussen einander und die Ereignisse der Geschichte.</p>
+          <div class="poetry-intro reveal">
+            <p class="eyebrow">Unsere poetische Figureninterpretation</p>
+            <h3>Drei Figuren. Drei Schicksale. <em>Drei Gedichte.</em></h3>
+            <p>Faust, Mephisto und Gretchen – durch unsere Augen betrachtet und in Verse gefasst.</p>
+          </div>
+          <div class="figure-grid reveal" role="group" aria-label="Figurenporträts und Gedichte">
+            <article class="figure-button">
+              <span class="figure-top"><span>Figur 01</span><span class="figure-dot"></span></span>
+              <span class="figure-art" aria-hidden="true">
+                <img class="figure-portrait" src="./faust.png" alt="" width="480" height="480" loading="eager" decoding="sync">
+              </span>
+              <span><strong>Faust</strong><small>Der Suchende</small></span>
+              <div class="figure-verse" aria-label="Gedicht über Heinrich Faust">
+                <span class="verse-ornament" aria-hidden="true">✦</span>
+                <p>Ich suchte Wahrheit Nacht um Nacht,<br>
+                  doch jedes Buch blieb stumm und leer.<br>
+                  Da bot der Teufel mir die Macht –<br>
+                  ich griff danach und wollte mehr.</p>
+              </div>
+            </article>
+            <article class="figure-button">
+              <span class="figure-top"><span>Figur 02</span><span class="figure-dot"></span></span>
+              <span class="figure-art" aria-hidden="true">
+                <img class="figure-portrait" src="./mephisto.png" alt="" width="480" height="480" loading="eager" decoding="sync">
+              </span>
+              <span><strong>Mephisto</strong><small>Der Verführer</small></span>
+              <div class="figure-verse" aria-label="Gedicht über Mephistopheles">
+                <span class="verse-ornament" aria-hidden="true">✦</span>
+                <p>Ich locke dich mit Lust und Macht,<br>
+                  ich weiss, wonach dein Herz begehrt.<br>
+                  Doch was mein Wort in dir entfacht,<br>
+                  wird erst durch deine Tat verkehrt.</p>
+              </div>
+            </article>
+            <article class="figure-button">
+              <span class="figure-top"><span>Figur 03</span><span class="figure-dot"></span></span>
+              <span class="figure-art" aria-hidden="true">
+                <img class="figure-portrait" src="./gretchen.png" alt="" width="480" height="480" loading="eager" decoding="sync">
+              </span>
+              <span><strong>Gretchen</strong><small>Die Betroffene</small></span>
+              <div class="figure-verse" aria-label="Gedicht über Margarete (Gretchen)">
+                <span class="verse-ornament" aria-hidden="true">✦</span>
+                <p>Ich glaubte dir, ich glaubte blind,<br>
+                  als wär die Welt ein heller Ort.<br>
+                  Nun wein ich um mein kleines Kind –<br>
+                  und gehe nicht mit dir fort.</p>
+              </div>
+            </article>
+          </div>
+          <p class="poetry-credit reveal">Eigene Gedichte von <strong>Bruno und Jarno</strong> – inspiriert von Goethes «Faust I».</p>
+          <p id="media-warning" class="media-warning" role="alert" aria-hidden="true"></p>
+          <div class="relationship-media reveal" id="beziehungsnetz">
+            <p class="eyebrow">Die Charakterbeziehungen im Video</p>
+            <h3 class="relationship-title">Das Beziehungsnetz <em>in Faust.</em></h3>
+            <video controls playsinline preload="metadata" poster="./beziehungsnetz-poster.jpg" aria-label="Das Beziehungsnetz in Faust – Beziehungen zwischen Faust, Mephisto und Gretchen">
+              <source src="./Das_Beziehungsnetz_in_Faust.mp4" type="video/mp4">
+              Dein Browser unterstützt die Videowiedergabe nicht.
+            </video>
+            <p class="poetry-credit">Eigenproduktion von <strong>Bruno und Jarno</strong> – selbst konzipiert, gestaltet und produziert.</p>
+            <div class="video-access">
+              <a href="./Das_Beziehungsnetz_in_Faust.mp4" target="_blank" rel="noopener">Video direkt öffnen ↗</a>
+              <span>Falls dein Browser den Videoplayer nicht unterstützt.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beweise" class="evidence-section" aria-labelledby="beweise-heading">
+        <div class="wrap section-wrap">
+          <div class="section-meta reveal"><p class="eyebrow">02 / Die Beweisstücke</p><span class="count">Originalstellen aus Faust I.</span></div>
+          <h2 id="beweise-heading" class="section-title reveal">Drei Beweise.<br><em>Zwei Lesarten.</em></h2>
+          <p class="section-intro reveal">Öffne die Beweisstücke und wechsle zwischen Brunos Anklage und Jarnos Verteidigung. Was ein Zitat beweist, ist selbst Teil des Streits.</p>
+          <div class="evidence-layout reveal">
+            <div class="evidence-list" role="tablist" aria-label="Beweisstück auswählen">
+              <button id="evidence-tab-0" role="tab" aria-controls="evidence-panel" type="button" class="evidence-tab" data-evidence="0" aria-selected="true" tabindex="0"><small>Beweis 01 · Strasse</small><strong>Der Wille</strong><span aria-hidden="true" class="arrow">↗</span></button>
+              <button id="evidence-tab-1" role="tab" aria-controls="evidence-panel" type="button" class="evidence-tab" data-evidence="1" aria-selected="false" tabindex="-1"><small>Beweis 02 · Garten</small><strong>Das Vertrauen</strong><span aria-hidden="true" class="arrow">↗</span></button>
+              <button id="evidence-tab-2" role="tab" aria-controls="evidence-panel" type="button" class="evidence-tab" data-evidence="2" aria-selected="false" tabindex="-1"><small>Beweis 03 · Feld</small><strong>Die Schuld</strong><span aria-hidden="true" class="arrow">↗</span></button>
+            </div>
+            <article id="evidence-panel" class="file-paper" role="tabpanel" aria-labelledby="evidence-tab-0" tabindex="0">
+              <div class="file-top"><span class="eyebrow" id="evidence-scene">Strasse (I)</span><span class="file-no" id="evidence-file-no">AKTE / 001</span></div>
+              <blockquote id="evidence-quote">«Hör, du musst mir die Dirne schaffen!»</blockquote>
+              <p class="source-line" id="evidence-source">Faust I · V. 2619 · <a href="https://projekt-gutenberg.org/authors/johann-wolfgang-von-goethe/books/faust-eine-tragoedie/chapter/11/" target="_blank" rel="noopener noreferrer">Zur Textstelle ↗</a></p>
+              <p id="evidence-context" class="case-summary">Gretchen hat Faust abgewiesen. Trotzdem verlangt Faust von Mephisto, ihm die junge Frau zu verschaffen.</p>
+              <div class="voice-row"><p id="voice-name" class="eyebrow">Bruno / Anklage</p><div class="lens-tabs" role="group" aria-label="Perspektive ändern"><button id="lens-bruno" class="lens" data-lens="bruno" type="button" aria-pressed="true">Bruno</button><button id="lens-jarno" class="lens" data-lens="jarno" type="button" aria-pressed="false">Jarno</button></div></div>
+              <div id="voice-text" class="voice-text" aria-live="polite">Faust verlangt ausdrücklich Mephistos Hilfe und setzt ihn sogar unter Druck. Er ist nicht bloss Opfer der Verführung: Er handelt aktiv.</div>
+              <p id="evidence-finding" class="finding">Befund: Mephistos Einfluss ist relevant. Aber Faust handelt aktiv.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="urteil" class="verdict-section" aria-labelledby="urteil-heading">
+        <div class="wrap section-wrap">
+          <div class="section-meta reveal"><p class="eyebrow">03 / Gretchens Stimme</p><span class="count">Wer trägt die Folgen?</span></div>
+          <h2 id="urteil-heading" class="section-title reveal">Eine Stimme fehlt<br><em>im Streit.</em></h2>
+          <p class="gretchen-quote reveal">«Heinrich! Mir graut’s vor dir.»</p>
+          <p class="quote-caption reveal">Gretchen im Kerker · Faust I, V. 4610</p>
+          <div class="verdict-grid reveal">
+            <div class="verdict-explainer"><strong>Und du?</strong><p>Faust möchte Gretchen retten. Doch das macht seine früheren Entscheidungen nicht ungeschehen. Sie selbst will nicht mit ihm gehen. Wie beurteilst du die Verantwortung?</p></div>
+            <div><div class="verdict-buttons" role="group" aria-label="Dein Urteil auswählen"><button class="verdict-choice" type="button" data-verdict="faust" aria-pressed="false"><span>Faust trägt wesentliche Mitverantwortung.</span><span>○</span></button><button class="verdict-choice" type="button" data-verdict="beide" aria-pressed="false"><span>Faust und Mephisto tragen beide Verantwortung.</span><span>○</span></button><button class="verdict-choice" type="button" data-verdict="mephisto" aria-pressed="false"><span>Mephistos Einfluss entlastet Faust stark.</span><span>○</span></button></div><p id="verdict-response" class="verdict-response" aria-live="polite">Wähle eine These – und prüfe sie an den drei Beweisstücken.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="podcast" class="podcast-section" aria-labelledby="podcast-heading">
+        <div class="wrap section-wrap">
+          <div class="section-meta reveal"><p class="eyebrow">04 / Die Verhandlung</p><span class="count">Jetzt hören.</span></div>
+          <h2 id="podcast-heading" class="section-title reveal">Du kennst den Fall.<br><em>Hör die Argumente.</em></h2>
+          <div class="player reveal">
+            <div class="album" aria-hidden="true"><span class="album-mark">F.</span><span class="album-stamp">DIE AKTE FAUST</span></div>
+            <div class="player-info"><p class="eyebrow">Podcast / Bruno &amp; Jarno</p><h3>Verführt – aber trotzdem verantwortlich?</h3><p>Bruno übernimmt die Anklage, Jarno die Verteidigung. Drei Originalstellen, ein Sport-Gedankenexperiment und die Frage nach Fausts moralischer Verantwortung.</p><p id="audio-status" class="audio-status" role="status" aria-live="polite">Podcast wird geladen. Bei Bedarf kannst du unten eine lokale Audiodatei auswählen.</p></div>
+            <div class="audio-controls"><div class="audio-line"><button id="backward" class="transport" type="button" aria-label="15 Sekunden zurück" disabled>−15</button><button id="play" class="transport transport-play" type="button" aria-label="Podcast abspielen" disabled>▶</button><button id="forward" class="transport" type="button" aria-label="15 Sekunden vor" disabled>+15</button><span id="audio-time" class="audio-time">00:00 / --:--</span></div><input id="seek" class="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Abspielposition" disabled><div class="player-bottom"><label class="load-label">↥ Lokale Audiodatei auswählen<input id="audio-file" type="file" accept="audio/*,.mp3,.mpeg" aria-label="Podcast-MP3 auswählen"></label><label class="volume">Lautstärke <input id="volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Lautstärke" disabled></label></div></div>
+          </div>
+          <audio id="episode-audio" preload="metadata"></audio>
+          <div class="after-player reveal"><p>Hinweis: Das Sportbeispiel im Podcast ist ein erfundenes Gedankenexperiment. Wir untersuchen moralische Mitverantwortung – kein heutiges Gerichtsurteil über eine literarische Figur.</p><a href="#beweise">Die drei Beweisstücke erneut prüfen ↗</a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><div class="footer-top"><a href="#start" class="brand">DIE AKTE <b>FAUST<span>.</span></b></a><span class="eyebrow">Nach Goethe, Faust I · Bruno &amp; Jarno</span></div><div class="footer-copy"><p>Die Charakterdeutungen und das Urteil beruhen auf dem überarbeiteten Podcast-Skript. Textstellen: «Strasse (I)» (V. 2619), «Marthens Garten» (V. 3511–3516), «Trüber Tag. Feld» (Prosaszene) und «Kerker» (V. 4610). Die Auslegung ist Teil der Diskussion, kein objektives Gerichtsurteil.</p><a href="https://de.wikisource.org/wiki/Faust_-_Der_Trag%C3%B6die_erster_Teil" target="_blank" rel="noopener noreferrer">Faust I – Volltext ↗</a></div></div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const evidence = [
+        {scene:'Strasse (I)',number:'AKTE / 001',quote:'«Hör, du musst mir die Dirne schaffen!»',source:'Faust I · V. 2619',url:'https://projekt-gutenberg.org/authors/johann-wolfgang-von-goethe/books/faust-eine-tragoedie/chapter/11/',context:'Gretchen weist Faust ab. Trotzdem verlangt er von Mephisto, sie ihm zu verschaffen. Der Ausdruck «Dirne» konnte damals auch «junge Frau» bedeuten.',bruno:'Faust verlangt ausdrücklich Mephistos Hilfe und setzt ihn sogar unter Druck. Er ist nicht bloss Opfer der Verführung: Er handelt aktiv.',jarno:'In der Hexenküche verstärkt ein Verjüngungstrank Fausts sinnliches Begehren. Mephistos Einfluss zählt – auch wenn er Fausts eigenen Willen nicht aufhebt.',finding:'Befund: Mephistos Einfluss ist relevant. Aber Faust handelt aktiv.'},
+        {scene:'Marthens Garten',number:'AKTE / 002',quote:'«Würd ich sonst, Liebchen, dir es raten?»',source:'Faust I · V. 3511–3516',url:'https://kalliope.org/de/text/goethe2001061618',context:'Faust gibt Gretchen ein Schlafmittel für ihre Mutter. Gretchen fragt besorgt: «Es wird ihr hoffentlich nicht schaden!» Später stirbt die Mutter.',bruno:'Faust beruhigt Gretchen, ohne auf die Wirkung oder Risiken einzugehen. Er nutzt ihr Vertrauen für ein Treffen, das er selbst wünscht.',jarno:'Eine Absicht, Gretchens Mutter zu töten, ist nicht nachgewiesen. Dennoch bleibt die Unsicherheit bestehen: Faust nutzt Gretchens Vertrauen, ohne ihre Sorge zu klären.',finding:'Befund: Faust wird beeinflusst. Gleichzeitig beeinflusst er selbst jemanden, der ihm vertraut.'},
+        {scene:'Trüber Tag. Feld',number:'AKTE / 003',quote:'«Wer war’s, der sie ins Verderben stürzte? Ich oder du?»',source:'Faust I · Prosaszene, ohne reguläre Versnummern',url:'https://kalliope.org/en/text/goethe2001061625',context:'Gretchen sitzt im Kerker. Faust wirft Mephisto vor, ihm ihre Lage verschwiegen zu haben, und verlangt ihre Rettung.',bruno:'Faust nimmt Mephistos Hilfe an, solange sie seine Wünsche erfüllt. Als die Folgen sichtbar werden, versucht er Verantwortung auf ihn abzuschieben.',jarno:'Faust ist entsetzt und will Gretchen retten. Seine Anteilnahme zählt. Doch Mephisto ist kein neutraler Richter und lenkt mit der Frage von seiner eigenen Beteiligung ab.',finding:'Befund: Fausts Entsetzen spricht für seine Anteilnahme. Es hebt seine Mitverantwortung aber nicht auf.'}
+      ];
+      const verdictMessages = {
+        faust:'Das entspricht dem Schlussurteil unseres Podcasts: Faust trägt eine wesentliche moralische Mitverantwortung – trotz Mephistos Einfluss.',
+        beide:'Auch diese Sicht kann man begründen: Mephisto lenkt und hilft, Faust handelt selbst. Entscheidend ist, wie du die Anteile erklärst.',
+        mephisto:'Dann ist besonders die Hexenküche wichtig. Prüfe aber auch, dass Faust in «Strasse (I)» Mephistos Hilfe selbst einfordert.'
+      };
+      let lens = 'bruno';
+      let activeEvidence = 0;
+      let objectUrl = null;
+      let hasAudio = false;
+
+      const revealJourney = (perspective) => {
+        lens = perspective;
+        $('#journey').hidden = false;
+        $('#main-nav').hidden = false;
+        $('#entry-note').textContent = perspective === 'bruno'
+          ? 'Akte geöffnet: Du beginnst mit Brunos Anklage.'
+          : 'Akte geöffnet: Du beginnst mit Jarnos Verteidigung.';
+        $$('.choice').forEach(btn => {
+          const active = btn.dataset.entry === perspective;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.style.borderColor = active ? 'var(--gold)' : '';
+        });
+        selectLens(perspective);
+        initReveals();
+        setTimeout(() => $('#figuren').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'}), 130);
+      };
+      $$('.choice').forEach(btn => btn.addEventListener('click',() => revealJourney(btn.dataset.entry)));
+      function selectLens(side) {
+        lens=side;
+        $$('.lens').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.lens===side)));
+        $('#voice-name').textContent = side==='bruno'?'Bruno / Anklage':'Jarno / Verteidigung';
+        $('#voice-text').textContent = evidence[activeEvidence][side];
+      }
+      function selectEvidence(index,focusTab=false) {
+        activeEvidence=index;
+        const item=evidence[index];
+        $$('.evidence-tab').forEach((b,i) => {
+          const active = i===index;
+          b.setAttribute('aria-selected',String(active));
+          b.tabIndex = active ? 0 : -1;
+          if(active&&focusTab) b.focus();
+        });
+        $('#evidence-panel').setAttribute('aria-labelledby',`evidence-tab-${index}`);
+        $('#evidence-scene').textContent=item.scene;
+        $('#evidence-file-no').textContent=item.number;
+        $('#evidence-quote').textContent=item.quote;
+        $('#evidence-context').textContent=item.context;
+        $('#evidence-finding').textContent=item.finding;
+        const sourceNode=$('#evidence-source');
+        sourceNode.replaceChildren(document.createTextNode(item.source+' · '));
+        const a=document.createElement('a');a.textContent='Zur Textstelle ↗';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';sourceNode.append(a);
+        selectLens(lens);
+      }
+      $$('.evidence-tab').forEach(btn => {
+        btn.addEventListener('click',() => selectEvidence(Number(btn.dataset.evidence)));
+        btn.addEventListener('keydown',e => {
+          if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+          e.preventDefault();
+          const next = e.key==='Home'?0:e.key==='End'?evidence.length-1: (activeEvidence+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+evidence.length)%evidence.length;
+          selectEvidence(next,true);
+        });
+      });
+      $$('.lens').forEach(btn => btn.addEventListener('click',() => selectLens(btn.dataset.lens)));
+      $$('.verdict-choice').forEach(btn => btn.addEventListener('click',() => {
+        $$('.verdict-choice').forEach(b => {const chosen=b===btn;b.setAttribute('aria-pressed',String(chosen));b.lastElementChild.textContent=chosen?'●':'○';});
+        $('#verdict-response').textContent=verdictMessages[btn.dataset.verdict];
+      }));
+
+      const audio=$('#episode-audio');
+      const audioStatus=$('#audio-status');
+      const play=$('#play');
+      const seek=$('#seek');
+      const time=$('#audio-time');
+      const volume=$('#volume');
+      const back=$('#backward');
+      const forward=$('#forward');
+      audio.volume=.85;
+      const fmt = (sec) => {
+        if(!Number.isFinite(sec)||sec<0) return '--:--';
+        sec=Math.floor(sec);
+        const m=Math.floor(sec/60);const s=sec%60;
+        return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+      };
+      const updateAudio = () => {
+        const duration=audio.duration;
+        const current=audio.currentTime||0;
+        time.textContent=fmt(current)+' / '+fmt(duration);
+        seek.value=Number.isFinite(duration)&&duration>0?String(current/duration*100):'0';
+        play.textContent=audio.paused?'▶':'Ⅱ';
+        play.setAttribute('aria-label',audio.paused?'Podcast abspielen':'Podcast pausieren');
+      };
+      const setAudioReady=(ready) => {
+        hasAudio=ready;
+        [play,seek,back,forward,volume].forEach(x=>x.disabled=!ready);
+        updateAudio();
+      };
+      audio.addEventListener('loadedmetadata',() => {
+        setAudioReady(true);
+        audioStatus.textContent='Audio bereit. Viel Freude beim Anhören!';
+      });
+      audio.addEventListener('durationchange',updateAudio);
+      audio.addEventListener('timeupdate',updateAudio);
+      audio.addEventListener('play',updateAudio);
+      audio.addEventListener('pause',updateAudio);
+      audio.addEventListener('ended',updateAudio);
+      audio.addEventListener('error',() => {
+        setAudioReady(false);
+        audioStatus.textContent='Noch keine gültige Audiodatei gefunden. Du kannst unten eine MP3 auswählen.';
+      });
+      play.addEventListener('click',async () => {
+        if(!hasAudio)return;
+        if(audio.paused){try{await audio.play()}catch(e){audioStatus.textContent='Wiedergabe nicht möglich. Bitte die Audiodatei prüfen.';}}
+        else audio.pause();
+      });
+      back.addEventListener('click',() => {if(hasAudio) audio.currentTime=Math.max(0,audio.currentTime-15)});
+      forward.addEventListener('click',() => {if(hasAudio && Number.isFinite(audio.duration)) audio.currentTime=Math.min(audio.duration,audio.currentTime+15)});
+      seek.addEventListener('input',() => {if(hasAudio&&Number.isFinite(audio.duration)) audio.currentTime=audio.duration*Number(seek.value)/100});
+      volume.addEventListener('input',() => {audio.volume=Math.min(1,Math.max(0,Number(volume.value)))});
+      $('#audio-file').addEventListener('change',e => {
+        const file=e.target.files && e.target.files[0];
+        if(!file)return;
+        if(!file.type.startsWith('audio/')&&!/\.(mp3|mpeg|wav|m4a|ogg)$/i.test(file.name)){
+          audioStatus.textContent='Bitte eine Audiodatei (z. B. MP3) auswählen.';return;
+        }
+        audio.pause();
+        if(objectUrl)URL.revokeObjectURL(objectUrl);
+        objectUrl=URL.createObjectURL(file);
+        setAudioReady(false);
+        audio.src=objectUrl;
+        audio.load();
+        audioStatus.textContent='Datei ausgewählt: '+file.name;
+      });
+      // If assets/podcast.mp3 exists, the player loads it automatically.
+      // Otherwise visitors can select a local audio file, without uploading it anywhere.
+      audio.src='assets/podcast.mp3';
+      audio.load();
+      window.addEventListener('pagehide',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl)},{once:true});
+
+      let observer;
+      function initReveals() {
+        const els = $$('.reveal:not(.visible)');
+        if(!('IntersectionObserver' in window)||reducedMotion.matches) {els.forEach(el=>el.classList.add('visible'));return;}
+        if(!observer)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+          if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+        }),{threshold:.07,rootMargin:'0px 0px 45px 0px'});
+        els.forEach(el=>observer.observe(el));
+      }
+      let scrollTicking=false;
+      function updateProgress(){
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        $('#scroll-progress').style.width=max>0?Math.min(100,Math.max(0,window.scrollY/max*100))+'%':'0%';
+        scrollTicking=false;
+      }
+      window.addEventListener('scroll',()=>{if(!scrollTicking){scrollTicking=true;requestAnimationFrame(updateProgress)}},{passive:true});
+      window.addEventListener('resize',updateProgress);
+      updateProgress();
+    })();
+  </script>
+
+  <script>
+    // Media is stored beside index.html; if files are missing, explain the fix.
+    (function () {
+      const warning = document.getElementById('media-warning');
+      function displayWarning(message) {
+        if (!warning) return;
+        warning.textContent = message;
+        warning.setAttribute('aria-hidden', 'false');
+      }
+      document.querySelectorAll('.figure-portrait').forEach(function(img) {
+        img.addEventListener('error', function () {
+          displayWarning('Die Bilder wurden nicht gefunden. Lege faust.png, mephisto.png und gretchen.png neben index.html in denselben Ordner.');
+        });
+        if (img.complete && !img.naturalWidth) {
+          displayWarning('Die Bilder wurden nicht gefunden. Lege faust.png, mephisto.png und gretchen.png neben index.html in denselben Ordner.');
+        }
+      });
+      const video = document.querySelector('#beziehungsnetz video');
+      if (video) {
+        video.addEventListener('error', function () {
+          displayWarning('Das Video konnte nicht geladen werden. Lege Das_Beziehungsnetz_in_Faust.mp4 neben index.html in denselben Ordner.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

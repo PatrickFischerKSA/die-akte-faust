@@ -1,0 +1,16 @@
+DIE AKTE FAUST – lokale Version
+
+1. ZIP-Datei vollständig entpacken.
+2. Die folgenden bereits vorhandenen Dateien aus deinem ursprünglichen Projekt in den Ordner neben index.html kopieren (nicht in assets):
+   faust.png
+   mephisto.png
+   gretchen.png
+   beziehungsnetz-poster.jpg
+   Das_Beziehungsnetz_in_Faust.mp4
+3. index.html im Browser öffnen, Anklage oder Verteidigung wählen und zum Podcast gehen. Die MP3 wird automatisch aus assets/podcast.mp3 geladen.
+
+Du kannst auch die mitgelieferte index.html und den Ordner assets in deinen bisherigen Projektordner kopieren. Falls dort bereits ein assets-Ordner liegt, nur podcast.mp3 hineinkopieren; bestehende andere Dateien nicht löschen.
+
+Zum späteren Austauschen der Aufnahme einfach assets/podcast.mp3 durch eine andere MP3 mit demselben Namen ersetzen. Alternativ kannst du im Player eine lokale Audiodatei auswählen. Diese Auswahl gilt nur für die aktuelle Seite.
+
+Die Seite funktioniert lokal ohne Hosting. Es werden keine Bilder oder Medien hochgeladen. Die externen Schriftarten wurden entfernt, daher werden lokale Ersatzschriften verwendet. Quellenlinks bleiben erhalten und öffnen bei einem Klick externe Webseiten.
